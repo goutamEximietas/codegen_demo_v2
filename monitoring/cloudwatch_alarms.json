@@ -1,0 +1,26 @@
+{
+  "Alarms": [
+    {
+      "AlarmName": "S3BucketAvailability",
+      "MetricName": "BucketSizeBytes",
+      "Namespace": "AWS/S3",
+      "Statistic": "Average",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 1,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "AlarmActions": ["arn:aws:sns:us-east-1:123456789012:NotifyMe"]
+    },
+    {
+      "AlarmName": "CloudFront4xxErrors",
+      "MetricName": "4xxErrorRate",
+      "Namespace": "AWS/CloudFront",
+      "Statistic": "Average",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 1,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "AlarmActions": ["arn:aws:sns:us-east-1:123456789012:NotifyMe"]
+    }
+  ]
+}

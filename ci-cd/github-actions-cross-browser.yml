@@ -1,0 +1,33 @@
+name: Cross-Browser Testing
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  cross-browser-tests:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        browser: [chrome, firefox, edge]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '16'
+
+    - name: Install dependencies
+      run: npm install selenium-webdriver assert
+
+    - name: Run cross-browser tests
+      run: node tests/cross_browser/cross_browser_test.js
+      env:
+        BROWSER: ${{ matrix.browser }}
+
+# This workflow runs cross-browser tests on pull requests to the main branch.
